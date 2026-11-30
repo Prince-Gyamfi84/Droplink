@@ -1,0 +1,4 @@
+<?php $pageTitle='DropLink | Smart Delivery'; require_once __DIR__.'/../includes/header.php'; ?>
+<section class="hero"><h1>Deliver smarter.<br>Track every step.</h1><p>DropLink connects customers, delivery riders and administrators in one simple parcel-delivery platform.</p><div class="actions"><a class="btn" href="register.php">Request a delivery</a><a class="btn secondary" href="track.php">Track a parcel</a></div></section>
+<div class="grid"><article class="card"><h3>📦 Easy booking</h3><p>Submit pickup and destination details and receive a unique tracking code.</p></article><article class="card"><h3>🛵 Rider assignment</h3><p>Administrators assign jobs and riders update each delivery milestone.</p></article><article class="card"><h3>📍 Live status</h3><p>Follow delivery progress through clear, timestamped status updates.</p></article></div>
+<?php require_once __DIR__.'/../includes/footer.php'; ?>

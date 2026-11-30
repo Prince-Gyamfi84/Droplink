@@ -1,0 +1,5 @@
+# Keep the clean URL http://localhost/DropLink/ while serving files from public/
+RewriteEngine On
+RewriteRule ^public/ - [L]
+RewriteRule ^$ public/ [L]
+RewriteRule ^(.*)$ public/$1 [L]

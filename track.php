@@ -1,0 +1,7 @@
+<?php
+session_start();require_once __DIR__.'/../config/database.php';require_once __DIR__.'/../includes/functions.php';$code=trim($_GET['code']??$_POST['code']??'');$delivery=null;$updates=[];
+if($code){$q=$pdo->prepare("SELECT d.*,u.name rider FROM deliveries d LEFT JOIN users u ON u.id=d.rider_id WHERE tracking_code=?");$q->execute([$code]);$delivery=$q->fetch();if($delivery){$q=$pdo->prepare('SELECT status,note,created_at FROM delivery_updates WHERE delivery_id=? ORDER BY created_at');$q->execute([$delivery['id']]);$updates=$q->fetchAll();}}
+$pageTitle='Track delivery';require_once __DIR__.'/../includes/header.php';?>
+<h1>Track a delivery</h1><form class="form" method="get"><label>Tracking code</label><input name="code" value="<?=e($code)?>" placeholder="DL-XXXXXXXX" required><p><button>Track parcel</button></p></form>
+<?php if($code && !$delivery):?><div class="error">No delivery was found for that tracking code.</div><?php elseif($delivery):?><section class="panel"><h2><?=e($delivery['tracking_code'])?></h2><p><b>Current status:</b> <span class="pill"><?=e($delivery['status'])?></span></p><p><?=e($delivery['pickup_address'])?> → <?=e($delivery['destination'])?></p><h3>Progress history</h3><?php foreach($updates as $u):?><p>• <?=e($u['status'])?> — <?=e($u['created_at'])?> <span class="muted"><?=e($u['note'])?></span></p><?php endforeach;?></section><?php endif;?>
+<?php require_once __DIR__.'/../includes/footer.php';?>

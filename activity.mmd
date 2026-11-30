@@ -1,0 +1,12 @@
+flowchart TD
+ A([Start]) --> B[Customer logs in]
+ B --> C[Enter pickup, destination and parcel details]
+ C --> D[Validate request]
+ D -->|Invalid| C
+ D -->|Valid| E[Save delivery and generate tracking code]
+ E --> F[Admin assigns rider]
+ F --> G[Rider picks up parcel]
+ G --> H[Update status to in transit]
+ H --> I[Mark delivered]
+ I --> J[Customer checks tracking history]
+ J --> K([End])

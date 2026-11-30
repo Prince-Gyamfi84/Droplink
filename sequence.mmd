@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor Customer
+ participant Web as DropLink Web App
+ participant DB as MySQL
+ participant Admin
+ participant Rider
+ Customer->>Web: Submit delivery request
+ Web->>DB: Insert delivery
+ DB-->>Web: Delivery ID
+ Web-->>Customer: Tracking code
+ Admin->>Web: Assign rider
+ Web->>DB: Save rider and assigned status
+ Rider->>Web: Update delivery status
+ Web->>DB: Save status and history
+ Customer->>Web: Track tracking code
+ Web->>DB: Read delivery and updates
+ DB-->>Web: Status history
+ Web-->>Customer: Display progress

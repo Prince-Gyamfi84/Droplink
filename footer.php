@@ -1,0 +1,1 @@
+</main><footer>DropLink · Academic Smart Delivery Management Prototype</footer></body></html>

@@ -1,0 +1,12 @@
+flowchart LR
+ C[Customer] --> UC1((Register / Login))
+ C --> UC2((Create Delivery))
+ C --> UC3((Track Delivery))
+ A[Administrator] --> UC4((View Deliveries))
+ A --> UC5((Assign Rider))
+ R[Rider] --> UC6((View Assigned Jobs))
+ R --> UC7((Update Delivery Status))
+ UC2 --> DB[(DropLink Database)]
+ UC5 --> DB
+ UC7 --> DB
+ UC3 --> DB
