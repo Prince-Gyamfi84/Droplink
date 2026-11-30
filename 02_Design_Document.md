@@ -1,5 +1,5 @@
-# Software Design Document
-## Architecture
+Software Design Document
+ Architecture
 DropLink uses a simple three-layer web architecture:
 1. Presentation: PHP pages, HTML forms and CSS in `public/`.
 2. Application: authentication, role checks, tracking-code generation and status-transition rules in `includes/`.
