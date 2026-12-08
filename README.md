@@ -7,7 +7,7 @@
 
  2. Installation with XAMPP
 1. Extract the `DropLink` folder into `C:\xampp\htdocs\`.
-2. Start **Apache** and **MySQL** in XAMPP.
+2. Start Apache and MySQL in XAMPP.
 3. Open `http://localhost/phpmyadmin`.
 4. Import `database/droplink.sql`.
 5. Open `config/database.php` and confirm:
